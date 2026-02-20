@@ -1,0 +1,188 @@
+/* ======================== FAB BACKDROP ======================== */
+.fab-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 15, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 9990;
+    opacity: 0;
+    pointer-events: none;
+    transition: pointer-events 0s;
+}
+
+.fab-backdrop[style*="opacity: 1"],
+.fab-backdrop.visible {
+    pointer-events: all;
+}
+
+/* ======================== FAB CONTAINER ======================== */
+.fab-container {
+    position: fixed;
+    bottom: 36px;
+    right: 36px;
+    z-index: 9995;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ======================== MAIN FAB BUTTON ======================== */
+.fab-main {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+    border: none;
+    box-shadow:
+        0 4px 20px rgba(200, 169, 126, 0.3),
+        0 0 0 0 rgba(200, 169, 126, 0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+    transition: transform 0.3s var(--ease-out-expo),
+        box-shadow 0.3s var(--ease-out-expo);
+    animation: fab-pulse 3s ease-in-out infinite;
+}
+
+@keyframes fab-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 20px rgba(200, 169, 126, 0.3), 0 0 0 0 rgba(200, 169, 126, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 4px 20px rgba(200, 169, 126, 0.3), 0 0 0 12px rgba(200, 169, 126, 0);
+    }
+}
+
+.fab-main:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(200, 169, 126, 0.4);
+}
+
+.fab-main.active {
+    transform: rotate(90deg);
+    animation: none;
+    background: rgba(200, 169, 126, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(200, 169, 126, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.fab-main-icon,
+.fab-main-close {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.fab-main-icon {
+    color: #0a0a0f;
+}
+
+.fab-main-close {
+    color: var(--color-accent-light);
+    opacity: 0;
+    transform: rotate(-90deg);
+}
+
+.fab-main.active .fab-main-icon {
+    opacity: 0;
+    transform: rotate(90deg);
+}
+
+.fab-main.active .fab-main-close {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+/* ======================== FAB CHILD ITEMS ======================== */
+.fab-item {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid rgba(200, 169, 126, 0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0);
+    opacity: 0;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.fab-item:hover {
+    background: rgba(200, 169, 126, 0.15);
+    border-color: rgba(200, 169, 126, 0.4);
+    box-shadow: 0 6px 24px rgba(200, 169, 126, 0.2);
+}
+
+.fab-item-icon {
+    color: var(--color-accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tooltip */
+.fab-item-tooltip {
+    position: absolute;
+    right: calc(100% + 12px);
+    white-space: nowrap;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 6px 12px;
+    border-radius: 6px;
+    opacity: 0;
+    transform: translateX(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+.fab-item:hover .fab-item-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ======================== RESPONSIVE ======================== */
+@media (max-width: 768px) {
+    .fab-container {
+        bottom: 24px;
+        right: 24px;
+    }
+
+    .fab-main {
+        width: 52px;
+        height: 52px;
+    }
+
+    .fab-item {
+        width: 44px;
+        height: 44px;
+    }
+
+    .fab-item-tooltip {
+        display: none;
+    }
+}
