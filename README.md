@@ -362,3 +362,14 @@ pie title Dependency Breakdown
 ![Forks](https://img.shields.io/github/forks/your-username/luxe-estates?style=social)
 
 </div>
+
+
+## Suggested GitHub Topics
+
+~~~text
+react vite frontend web-app
+~~~
+
+## License
+
+This project is available under the MIT License. See [LICENSE](LICENSE).
